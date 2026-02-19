@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nathi Salon – Admin Dashboard
 
-## Getting Started
+Production-ready admin dashboard for managing the salon product catalog. Built with **Next.js 15** (App Router), **TypeScript**, **Tailwind CSS**, **Shadcn/UI**, and **Supabase**.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Auth**: Supabase Auth; login page and protected product routes
+- **Add Product**: React Hook Form + Zod, category select, toggles (New / Special / Promotion), image dropzone → Supabase Storage
+- **Inventory**: Shadcn-style data table with image, name, category, price, status badges; Edit and Delete (server actions)
+- **UX**: Sonner toasts, loading states on submit and delete
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Environment**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   Copy `.env.local.example` to `.env.local` and set:
 
-## Learn More
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
-To learn more about Next.js, take a look at the following resources:
+2. **Database**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   Run the SQL in `../supabase/migrations/001_create_products_table.sql` in the Supabase SQL Editor (and optionally `002_storage_bucket_products.sql` for storage).  
+   Create a **Storage** bucket named `products` (public) in the Supabase Dashboard if you use image uploads.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Auth**
 
-## Deploy on Vercel
+   In Supabase Dashboard → Authentication → Providers, enable Email (or desired provider). Create a user for admin login.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. **Install and run**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000). Sign in, then use **Products** and **Add Product**.
+
+## Scripts
+
+- `npm run dev` – development
+- `npm run build` – production build
+- `npm run start` – run production build
